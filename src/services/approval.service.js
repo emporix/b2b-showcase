@@ -104,12 +104,21 @@ const ApprovalService = () => {
   }
 
   const fetchProducts = async (items) => {
-    const yrns = items.map((item) => item.itemYrn)
-    const fetchedProducts = await productService.getProductsWithYrns(yrns)
+    const ids = items.map((item) => item.itemId).filter(Boolean)
+    if (!ids.length) {
+      return items
+    }
+    const fetchedProducts = await productService.getProductsWithIds(
+      ids,
+      ids.length
+    )
     const productsWithMedia = items.map((product) => {
-      const matchedProduct = fetchedProducts.find((prod) =>
-        product.itemYrn.includes(prod.id)
+      const matchedProduct = fetchedProducts.find(
+        (prod) => prod.id === product.itemId
       )
+      if (!matchedProduct) {
+        return product
+      }
       product.name = matchedProduct.name
       product.id = matchedProduct.id
       product.code = matchedProduct.code

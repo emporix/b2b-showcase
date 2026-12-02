@@ -224,7 +224,8 @@ const AccountSavedCartDetails = () => {
                           <span className="text-md font-medium">
                             {formatCurrency(
                               product.itemPrice.currency,
-                              product.itemPrice.amount
+                              product.itemPrice.calculatedPrice?.price
+                                ?.grossValue
                             )}
                           </span>
                         </div>
