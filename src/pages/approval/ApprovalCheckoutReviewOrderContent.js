@@ -35,12 +35,13 @@ export const CartProductInfo = ({ item }) => {
     <div className="cart-product-info">
       <GridLayout className="gap-[22px]">
         <CartProductBasicInfo item={item} />
-        {item.itemPrice.currency && item.itemPrice.amount && (
-          <CartProductPriceExcludeVat
-            price={item.itemPrice.amount}
-            currency={item.itemPrice.currency}
-          />
-        )}
+        {item.itemPrice.currency &&
+          item.itemPrice.calculatedPrice?.price?.grossValue && (
+            <CartProductPriceExcludeVat
+              price={item.itemPrice.calculatedPrice.price.grossValue}
+              currency={item.itemPrice.currency}
+            />
+          )}
       </GridLayout>
     </div>
   )
@@ -137,7 +138,7 @@ const ApprovalCheckoutReviewOrderContent = () => {
                     <div className="cart-product-item p-2">
                       <CartProductImageAndReadOnlyQuantity
                         cartItem={{
-                          product: { src: cartItem.media.url },
+                          product: { src: cartItem.media?.url },
                           quantity: cartItem.quantity,
                         }}
                       />
@@ -166,7 +167,7 @@ const ApprovalCheckoutReviewOrderContent = () => {
                   <div className="cart-product-item p-2">
                     <CartProductImageAndReadOnlyQuantity
                       cartItem={{
-                        product: { src: cartItem.media.url },
+                        product: { src: cartItem.media?.url },
                         quantity: cartItem.quantity,
                       }}
                     />

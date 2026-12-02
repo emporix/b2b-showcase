@@ -180,7 +180,7 @@ export const CartActionPanel = ({ action }) => {
         <CartActionRow>
           <div className="cart-total-price-wrapper">
             <LayoutBetween>
-              {resource.totalPrice && resource.totalPrice.amount && (
+              {resource.totalPrice && resource.totalPrice.netValue && (
                 <CartTotalPrice
                   totalValue={
                     resource.subtotalAggregate.grossValue +

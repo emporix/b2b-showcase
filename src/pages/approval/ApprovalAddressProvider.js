@@ -95,7 +95,7 @@ export const ApprovalAddressProvider = (props) => {
     const resource = approval.resource
     const filteredMethods = await fetchFilteredShippingMethods(
       resource.siteCode,
-      resource.totalPrice.amount,
+      resource.totalPrice?.netValue,
       shippingAddress
     )
     setShippingMethods(filteredMethods)
