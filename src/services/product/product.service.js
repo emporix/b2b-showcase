@@ -23,7 +23,7 @@ export const getProductsWithCode = async (codes) => {
 }
 
 const ProductService = () => {
-  const getProductsWithIds = async (ids = []) => {
+  const getProductsWithIds = async (ids = [], pageSize) => {
     const accessToken = localStorage.getItem(ACCESS_TOKEN)
     const headers = {
       'X-Version': 'v2',
@@ -32,6 +32,7 @@ const ProductService = () => {
     }
     const params = {
       q: 'id:(' + ids.join(',') + ')',
+      ...(pageSize ? { pageSize } : {}),
     }
     const res = await ApiRequest(productApi(), 'get', {}, headers, params)
     return res.data
